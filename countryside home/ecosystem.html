@@ -1,0 +1,1089 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Ecosystem & Livestock | Closed-Loop Bio-Matrix</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      /* ==========================================================================
+         1. GLOBAL SYSTEM SETUP & VARIABLE MATRIX
+         ========================================================================== */
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      html {
+        scroll-behavior: smooth;
+      }
+
+      :root {
+        --bg-main: #06080f; /* Deepest midnight space background */
+        --bg-side: #030408; /* Absolute dark sidebar background */
+        --card-surface: #0a0e17; /* Tech-surface dark blue-gray */
+        --card-border: #1a2236; /* Subtle framework borders */
+        --text-primary: #f1f5f9; /* High-contrast crisp typography */
+        --text-secondary: #94a3b8; /* Balanced slate gray for subtext */
+
+        /* Neon Glow UI Matrix */
+        --teal-glow: #00f2fe; /* Cybernetic accent */
+        --emerald-green: #10b981; /* Active bio-system status */
+
+        /* Animation Curves */
+        --ease-out-quint: cubic-bezier(0.22, 1, 0.36, 1);
+        --ease-in-out-cubic: cubic-bezier(0.65, 0, 0.35, 1);
+      }
+
+      body {
+        font-family:
+          "Inter",
+          system-ui,
+          -apple-system,
+          sans-serif;
+        background-color: var(--bg-main);
+        color: var(--text-primary);
+        overflow-x: hidden;
+        -webkit-font-smoothing: antialiased;
+        line-height: 1.6;
+      }
+
+      @keyframes pageEntrance {
+        0% {
+          opacity: 0;
+          transform: scale(1.01);
+          filter: blur(4px);
+        }
+        100% {
+          opacity: 1;
+          transform: scale(1);
+          filter: blur(0);
+        }
+      }
+
+      .app-layout {
+        display: flex;
+        min-height: 100vh;
+      }
+
+      /* ==========================================================================
+         2. COMMAND NAV CONTROL SYSTEM
+         ========================================================================== */
+      .side-nav {
+        width: 80px;
+        background-color: var(--bg-side);
+        border-right: 1px solid var(--card-border);
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: space-between;
+        padding: 30px 0;
+        position: fixed;
+        height: 100vh;
+        z-index: 100;
+      }
+
+      .logo-icon {
+        font-size: 1.6rem;
+        color: var(--teal-glow);
+        text-shadow: 0 0 10px rgba(0, 242, 254, 0.5);
+      }
+
+      .nav-menu {
+        display: flex;
+        flex-direction: column;
+        gap: 20px;
+      }
+
+      .nav-item {
+        text-decoration: none;
+        font-size: 1.2rem;
+        width: 48px;
+        height: 48px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        border-radius: 12px;
+        color: var(--text-secondary);
+        transition: all 0.3s ease;
+      }
+
+      .nav-item:hover {
+        color: var(--text-primary);
+        background-color: rgba(26, 34, 54, 0.5);
+      }
+
+      .nav-item.active {
+        background: linear-gradient(135deg, #111827, #1f2937);
+        color: var(--teal-glow);
+        border: 1px solid var(--card-border);
+        box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+      }
+
+      .power-icon {
+        color: #ef4444;
+        font-size: 1.2rem;
+        cursor: pointer;
+        opacity: 0.7;
+      }
+      .power-icon:hover {
+        opacity: 1;
+      }
+
+      /* ==========================================================================
+         3. MAIN CONTENT LAYOUT & SUB-NAV
+         ========================================================================== */
+      .main-content {
+        margin-left: 80px;
+        flex-grow: 1;
+        padding: 40px 60px;
+        max-width: 1400px;
+        animation: pageEntrance 0.5s var(--ease-out-quint) forwards;
+      }
+
+      .sub-nav {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 25px;
+      }
+
+      .back-link {
+        color: var(--text-secondary);
+        text-decoration: none;
+        font-size: 0.9rem;
+        font-weight: 500;
+        transition: color 0.3s ease;
+      }
+
+      .back-link:hover {
+        color: var(--teal-glow);
+      }
+
+      .serial-no {
+        font-family: monospace;
+        font-size: 0.8rem;
+        color: var(--text-secondary);
+        letter-spacing: 1px;
+        background: rgba(26, 34, 54, 0.4);
+        padding: 4px 12px;
+        border-radius: 6px;
+        border: 1px solid var(--card-border);
+      }
+
+      /* Header and Status Badge */
+      .blueprint-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: flex-start;
+        gap: 20px;
+        margin-bottom: 30px;
+      }
+
+      .blueprint-header h1 {
+        font-size: 2.2rem;
+        font-weight: 700;
+        letter-spacing: -0.8px;
+        color: var(--text-primary);
+      }
+
+      .blueprint-header .subtitle {
+        color: var(--text-secondary);
+        font-size: 1rem;
+        margin-top: 4px;
+      }
+
+      .status-tag {
+        font-size: 0.8rem;
+        font-weight: 600;
+        background-color: #142820;
+        color: var(--emerald-green);
+        border: 1px solid #065f46;
+        padding: 6px 14px;
+        border-radius: 20px;
+        white-space: nowrap;
+      }
+
+      /* Panoramic Hero Banner */
+      .page-banner {
+        position: relative;
+        border-radius: 20px;
+        overflow: hidden;
+        border: 1px solid var(--card-border);
+        margin-bottom: 40px;
+        height: 380px;
+      }
+
+      .page-banner img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+      }
+
+      .image-caption {
+        position: absolute;
+        bottom: 0;
+        left: 0;
+        right: 0;
+        background: linear-gradient(
+          to top,
+          rgba(6, 8, 15, 0.9) 0%,
+          rgba(6, 8, 15, 0) 100%
+        );
+        padding: 30px;
+        font-size: 0.9rem;
+        color: var(--text-secondary);
+      }
+
+      /* Blueprint Core Sections */
+      .blueprint-section {
+        margin-bottom: 50px;
+      }
+
+      .blueprint-section h2 {
+        font-size: 1.4rem;
+        font-weight: 600;
+        letter-spacing: -0.3px;
+        margin-bottom: 16px;
+        color: var(--text-primary);
+      }
+
+      .blueprint-section > p {
+        color: var(--text-secondary);
+        font-size: 0.95rem;
+        max-width: 900px;
+        margin-bottom: 30px;
+      }
+
+      /* ==========================================================================
+         4. FOUR-COLUMN BALANCED MATRIX GRID (LIVESTOCK & AQUACULTURE)
+         ========================================================================== */
+      .four-grid {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 20px;
+        margin-bottom: 45px;
+      }
+
+      @media (min-width: 1300px) {
+        .four-grid {
+          grid-template-columns: repeat(4, 1fr);
+        }
+      }
+
+      .clickable-asset {
+        text-decoration: none;
+        color: inherit;
+        cursor: pointer;
+        user-select: none;
+        -webkit-user-drag: none;
+      }
+
+      .four-grid .info-block {
+        min-height: 190px;
+      }
+
+      .four-grid .block-content {
+        padding: 22px;
+        width: 58%;
+      }
+
+      .four-grid .block-image {
+        width: 45%;
+      }
+
+      .asset-tag {
+        margin-bottom: 8px;
+        font-size: 0.75rem;
+        color: var(--emerald-green);
+        font-family: monospace;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+      }
+
+      /* ==========================================================================
+         5. ARCHITECTURAL DATA TABLE LINKAGE
+         ========================================================================== */
+      .spec-table-container {
+        background-color: var(--card-surface);
+        border: 1px solid var(--card-border);
+        border-radius: 16px;
+        overflow: hidden;
+      }
+
+      .spec-table {
+        width: 100%;
+        border-collapse: collapse;
+        text-align: left;
+        font-size: 0.9rem;
+      }
+
+      .spec-table th {
+        background-color: rgba(3, 4, 8, 0.4);
+        color: var(--text-primary);
+        font-weight: 600;
+        padding: 16px 24px;
+        border-bottom: 1px solid var(--card-border);
+      }
+
+      .spec-table td {
+        padding: 18px 24px;
+        border-bottom: 1px solid rgba(26, 34, 54, 0.5);
+        color: var(--text-secondary);
+        vertical-align: top;
+      }
+
+      .spec-table tr:last-child td {
+        border-bottom: none;
+      }
+
+      .spec-table td strong {
+        color: var(--text-primary);
+        font-weight: 500;
+      }
+
+      /* ==========================================================================
+         6. COMPONENT SYSTEM SUB-GRID & SIDE PICTURE BLENDING (INFRASTRUCTURE)
+         ========================================================================== */
+      .sub-grid {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 24px;
+      }
+
+      .info-block {
+        background-color: var(--card-surface);
+        border: 1px solid var(--card-border);
+        border-radius: 20px;
+        overflow: hidden;
+        display: flex;
+        justify-content: space-between;
+        min-height: 220px;
+        transition:
+          transform 0.4s var(--ease-out-quint),
+          border-color 0.4s var(--ease-out-quint),
+          box-shadow 0.4s var(--ease-out-quint);
+        position: relative;
+      }
+
+      .info-block:hover {
+        transform: translateY(-4px);
+        border-color: rgba(0, 242, 254, 0.2);
+        box-shadow: 0 15px 30px rgba(0, 0, 0, 0.4);
+      }
+
+      /* Core Blended Content Side */
+      .block-content {
+        padding: 30px;
+        width: 55%;
+        display: flex;
+        flex-direction: column;
+        justify-content: flex-start;
+        z-index: 3;
+      }
+
+      .block-number {
+        font-family: monospace;
+        font-size: 0.8rem;
+        color: var(--teal-glow);
+        opacity: 0.6;
+        margin-bottom: 6px;
+      }
+
+      .info-block h3 {
+        font-size: 1.15rem;
+        font-weight: 600;
+        margin-bottom: 4px;
+        color: var(--text-primary);
+      }
+
+      .info-block p {
+        font-size: 0.85rem;
+        color: var(--text-secondary);
+        line-height: 1.5;
+      }
+
+      /* Elegant Side Image Frame with Softened Gradient Overlay */
+      .block-image {
+        position: absolute;
+        top: 0;
+        right: 0;
+        width: 48%;
+        height: 100%;
+        overflow: hidden;
+        z-index: 1;
+      }
+
+      .block-image::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(
+          to right,
+          var(--card-surface) 0%,
+          rgba(10, 14, 23, 0.6) 15%,
+          rgba(10, 14, 23, 0) 45%
+        );
+        z-index: 2;
+      }
+
+      .block-image img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        transition: transform 0.6s var(--ease-in-out-cubic);
+        transform: scale(1.02);
+      }
+
+      .info-block:hover .block-image img {
+        transform: scale(1.08);
+      }
+
+      /* ==========================================================================
+         8. MODERN LIGHTWEIGHT OVERLAY MODAL SYSTEM (PURE CSS STYLE APPARITION)
+         ========================================================================== */
+      .cyber-modal {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100vw;
+        height: 100vh;
+        background-color: rgba(3, 4, 8, 0.85);
+        backdrop-filter: blur(10px);
+        -webkit-backdrop-filter: blur(10px);
+        z-index: 500;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        opacity: 0;
+        pointer-events: none;
+        transition: opacity 0.4s var(--ease-out-quint);
+      }
+
+      .cyber-modal:target {
+        opacity: 1;
+        pointer-events: auto;
+      }
+
+      .modal-frame {
+        background-color: var(--card-surface);
+        border: 1px solid rgba(0, 242, 254, 0.3);
+        box-shadow:
+          0 20px 50px rgba(0, 0, 0, 0.6),
+          0 0 30px rgba(0, 242, 254, 0.1);
+        width: 90%;
+        max-width: 650px;
+        border-radius: 20px;
+        overflow: hidden;
+        position: relative;
+        transform: scale(0.95) translateY(15px);
+        transition: transform 0.4s var(--ease-out-quint);
+      }
+
+      .cyber-modal:target .modal-frame {
+        transform: scale(1) translateY(0);
+      }
+
+      .modal-banner {
+        width: 100%;
+        height: 240px;
+        overflow: hidden;
+        position: relative;
+      }
+
+      .modal-banner img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+      }
+
+      .modal-banner::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(
+          to top,
+          var(--card-surface) 0%,
+          transparent 100%
+        );
+      }
+
+      .modal-body {
+        padding: 35px;
+      }
+
+      .modal-tag {
+        font-family: monospace;
+        font-size: 0.75rem;
+        color: var(--teal-glow);
+        text-transform: uppercase;
+        letter-spacing: 1px;
+        margin-bottom: 6px;
+      }
+
+      .modal-body h2 {
+        font-size: 1.6rem;
+        font-weight: 700;
+        color: var(--text-primary);
+        margin-bottom: 16px;
+      }
+
+      .modal-data-box {
+        background: rgba(3, 4, 8, 0.4);
+        border: 1px solid var(--card-border);
+        border-radius: 12px;
+        padding: 20px;
+        margin-bottom: 25px;
+      }
+
+      .modal-data-row {
+        margin-bottom: 14px;
+      }
+
+      .modal-data-row:last-child {
+        margin-bottom: 0;
+      }
+
+      .modal-label {
+        font-size: 0.75rem;
+        color: var(--text-secondary);
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+        margin-bottom: 3px;
+      }
+
+      .modal-value {
+        font-size: 0.95rem;
+        color: var(--text-primary);
+      }
+
+      .close-btn {
+        display: inline-block;
+        width: 100%;
+        text-align: center;
+        text-decoration: none;
+        background: linear-gradient(135deg, #111827, #1f2937);
+        color: var(--text-primary);
+        border: 1px solid var(--card-border);
+        padding: 14px;
+        border-radius: 12px;
+        font-size: 0.9rem;
+        font-weight: 600;
+        transition: all 0.3s ease;
+      }
+
+      .close-btn:hover {
+        border-color: rgba(0, 242, 254, 0.5);
+        color: var(--teal-glow);
+        box-shadow: 0 0 15px rgba(0, 242, 254, 0.15);
+      }
+
+      /* ==========================================================================
+         7. ADAPTIVE RESPONSIVENESS MEDIA QUERIES
+         ========================================================================== */
+      @media (max-width: 1200px) {
+        .four-grid {
+          grid-template-columns: 1fr;
+          gap: 20px;
+        }
+        .sub-grid {
+          grid-template-columns: 1fr;
+        }
+        .info-block {
+          min-height: 200px;
+        }
+      }
+
+      @media (max-width: 768px) {
+        .main-content {
+          padding: 30px 24px;
+          margin-left: 70px;
+        }
+        .side-nav {
+          width: 70px;
+        }
+        .blueprint-header {
+          flex-direction: column;
+          align-items: flex-start;
+          gap: 12px;
+        }
+        .page-banner {
+          height: 240px;
+        }
+        .spec-table th,
+        .spec-table td {
+          padding: 12px 16px;
+          font-size: 0.85rem;
+        }
+
+        .info-block,
+        .four-grid .info-block {
+          flex-direction: column-reverse;
+          min-height: auto;
+        }
+        .block-content,
+        .four-grid .block-content {
+          width: 100%;
+          padding: 20px;
+        }
+        .block-image,
+        .four-grid .block-image {
+          position: relative;
+          width: 100%;
+          height: 160px;
+        }
+        .block-image::after,
+        .four-grid .block-image::after {
+          background: linear-gradient(
+            to top,
+            var(--card-surface) 0%,
+            rgba(10, 14, 23, 0) 50%
+          );
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="app-layout">
+      <aside class="side-nav">
+        <div class="nav-logo">
+          <div class="logo-icon">&#9634;</div>
+        </div>
+        <nav class="nav-menu">
+          <a href="index.html" class="nav-item" title="Dashboard">&#10010;</a>
+          <a href="bungalow.html" class="nav-item" title="Residence">&#9635;</a>
+          <a href="fleet.html" class="nav-item" title="Garage">&#9643;</a>
+          <a href="shamba.html" class="nav-item" title="Agriculture">&#9651;</a>
+          <a href="ecosystem.html" class="nav-item active" title="Ecosystem"
+            >&#9679;</a
+          >
+          <a href="leisure.html" class="nav-item" title="Leisure">&#9670;</a>
+        </nav>
+        <div class="nav-footer">
+          <span class="power-icon">&#11012;</span>
+        </div>
+      </aside>
+
+      <main class="main-content">
+        <nav class="sub-nav">
+          <a href="index.html" class="back-link">&larr; Back to Dashboard</a>
+          <span class="serial-no">PROJECT ID: 004-ECOSYSTEM</span>
+        </nav>
+
+        <header class="blueprint-header">
+          <div class="header-main">
+            <h1>LIVESTOCK & ECOSYSTEM SYSTEM</h1>
+            <p class="subtitle">
+              Closed-Loop Bio-Nutrient Processing, Livestock Logistics, and
+              Waste Recycling Vectors
+            </p>
+          </div>
+          <div class="status-tag">System Synchronized</div>
+        </header>
+
+        <div class="page-banner">
+          <img
+            src="images/closed loop.jpg"
+            alt="Closed Loop Agricultural Bio System"
+          />
+          <div class="image-caption">
+            Integrated architecture mapping showing the biological connection
+            paths between livestock infrastructure and crop arrays.
+          </div>
+        </div>
+
+        <hr
+          style="border: 0; height: 1px; background: #1a2236; margin: 35px 0"
+        />
+
+        <section class="blueprint-section">
+          <h2>1. Livestock & Aquaculture Component Profiles</h2>
+          <p>
+            Biomass units are structured as active structural zones supplying
+            both premium dietary output and continuous organic inputs for the
+            property's micro-energy and agricultural irrigation channels.
+          </p>
+
+          <div class="four-grid">
+            <a href="#view-dairy" class="info-block clickable-asset">
+              <div class="block-content">
+                <h3>Dairy Unit</h3>
+                <p class="asset-tag">High-Yield Stall</p>
+                <p>
+                  Zero-grazing setup designed for heavy manure redirection and
+                  continuous production tracking.
+                </p>
+              </div>
+              <div class="block-image">
+                <img src="images/Dairy Unit.webp" alt="Dairy Unit" />
+              </div>
+            </a>
+
+            <a href="#view-poultry" class="info-block clickable-asset">
+              <div class="block-content">
+                <h3>Poultry Layers</h3>
+                <p class="asset-tag">Structured House</p>
+                <p>
+                  Precision deep-litter containment optimizing premium organic
+                  egg collection channels.
+                </p>
+              </div>
+              <div class="block-image">
+                <img src="images/chickens.jpg" alt="Poultry Layers" />
+              </div>
+            </a>
+
+            <a href="#view-chicken" class="info-block clickable-asset">
+              <div class="block-content">
+                <h3>Local Chicken Run</h3>
+                <p class="asset-tag">Free Range Loop</p>
+                <p>
+                  Semi-protected pest control run cycling orchard areas to
+                  process fallen organic vectors.
+                </p>
+              </div>
+              <div class="block-image">
+                <img src="images/chicken run.jpg" alt="Local Chicken Run" />
+              </div>
+            </a>
+
+            <a href="#view-fish" class="info-block clickable-asset">
+              <div class="block-content">
+                <h3>Fish Unit</h3>
+                <p class="asset-tag">Aquaculture Ponds</p>
+                <p>
+                  Earth ponds optimized for organic fish production and
+                  high-nutrient crop water retention.
+                </p>
+              </div>
+              <div class="block-image">
+                <img src="images/fish farm.jpg" alt="Fish Unit / Earth Ponds" />
+              </div>
+            </a>
+          </div>
+
+          <div class="spec-table-container">
+            <table class="spec-table">
+              <thead>
+                <tr>
+                  <th>Livestock/Aquaculture Sector</th>
+                  <th>Management Protocol</th>
+                  <th>Nutrient & Energy Contribution</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>Dairy Unit</strong></td>
+                  <td>
+                    Daily stall washing linked directly to the sub-surface
+                    bio-digester collection line.
+                  </td>
+                  <td>
+                    High-volume continuous raw material supply for methane gas
+                    and bio-slurry matrix.
+                  </td>
+                </tr>
+                <tr>
+                  <td><strong>Poultry Layers</strong></td>
+                  <td>
+                    Controlled ventilation framework combined with periodic
+                    deep-litter biomass extraction.
+                  </td>
+                  <td>
+                    High-nitrogen manure mix redirected to centralized crop
+                    pre-composting fields.
+                  </td>
+                </tr>
+                <tr>
+                  <td><strong>Local Chicken Run</strong></td>
+                  <td>
+                    Daylight perimeter grazing inside secure forage loops
+                    beneath the fruit orchard canopy.
+                  </td>
+                  <td>
+                    Natural topsoil insect mitigation and biological surface
+                    weed control.
+                  </td>
+                </tr>
+                <tr>
+                  <td><strong>Fish Unit (Earth Ponds)</strong></td>
+                  <td>
+                    Periodic water exchange cycles transferring
+                    nitrogen-enriched effluent water into agricultural
+                    irrigation lines.
+                  </td>
+                  <td>
+                    Supplies natural water filled with organic nitrates to
+                    supercharge shamba crop growth.
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <section class="blueprint-section">
+          <h2>2. Ecosystem Loops & Conversion Infrastructure</h2>
+          <div class="sub-grid">
+            <a href="#view-biogas" class="info-block clickable-asset">
+              <div class="block-content">
+                <div class="block-number">01</div>
+                <h3>Biogas Digester Processing</h3>
+                <p>
+                  Anaerobic infrastructure transforming raw organic dairy waste
+                  into cleanly scrubbed methane fuel lines routed to the main
+                  residence.
+                </p>
+              </div>
+              <div class="block-image">
+                <img
+                  src="images/Biogas Digester Processing.png"
+                  alt="Biogas Digester Processing"
+                />
+              </div>
+            </a>
+
+            <a href="#view-paddock" class="info-block clickable-asset">
+              <div class="block-content">
+                <div class="block-number">02</div>
+                <h3>Cattle Paddock Buffers</h3>
+                <p>
+                  Structural pasture boundaries featuring rotational Napier
+                  grass arrays and high-protein fodder trees.
+                </p>
+              </div>
+              <div class="block-image">
+                <img
+                  src="images/Cattle Paddock Buffers.jpg"
+                  alt="Cattle Paddock Buffers"
+                />
+              </div>
+            </a>
+
+            <a href="#view-apiculture" class="info-block clickable-asset">
+              <div class="block-content">
+                <div class="block-number">04</div>
+                <h3>Apiculture Honey Vectors</h3>
+                <p>
+                  Precision placement of modern beehives within the windbreak
+                  canopy border, enhancing cross-pollination metrics.
+                </p>
+              </div>
+              <div class="block-image">
+                <img
+                  src="images/Apiculture Honey Vectors.webp"
+                  alt="Apiculture Honey Vectors"
+                />
+              </div>
+            </a>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <div id="view-dairy" class="cyber-modal">
+      <div class="modal-frame">
+        <div class="modal-banner">
+          <img src="images/Dairy Unit.webp" alt="Dairy Unit" />
+        </div>
+        <div class="modal-body">
+          <div class="modal-tag">Sector 01 // Asset Profile</div>
+          <h2>Dairy Unit (High-Yield Stall)</h2>
+          <div class="modal-data-box">
+            <div class="modal-data-row">
+              <div class="modal-label">Management Protocol</div>
+              <div class="modal-value">
+                Daily stall washing linked directly to the sub-surface
+                bio-digester collection line.
+              </div>
+            </div>
+            <div class="modal-data-row">
+              <div class="modal-label">Nutrient & Energy Contribution</div>
+              <div class="modal-value">
+                High-volume continuous raw material supply for methane gas and
+                bio-slurry matrix.
+              </div>
+            </div>
+          </div>
+          <a href="#close" class="close-btn">Dismiss Core Interface</a>
+        </div>
+      </div>
+    </div>
+
+    <div id="view-poultry" class="cyber-modal">
+      <div class="modal-frame">
+        <div class="modal-banner">
+          <img src="images/chickens.jpg" alt="Poultry Layers" />
+        </div>
+        <div class="modal-body">
+          <div class="modal-tag">Sector 02 // Asset Profile</div>
+          <h2>Poultry Layers (Structured House)</h2>
+          <div class="modal-data-box">
+            <div class="modal-data-row">
+              <div class="modal-label">Management Protocol</div>
+              <div class="modal-value">
+                Controlled ventilation framework combined with periodic
+                deep-litter biomass extraction.
+              </div>
+            </div>
+            <div class="modal-data-row">
+              <div class="modal-label">Nutrient & Energy Contribution</div>
+              <div class="modal-value">
+                High-nitrogen manure mix redirected to centralized crop
+                pre-composting fields.
+              </div>
+            </div>
+          </div>
+          <a href="#close" class="close-btn">Dismiss Core Interface</a>
+        </div>
+      </div>
+    </div>
+
+    <div id="view-chicken" class="cyber-modal">
+      <div class="modal-frame">
+        <div class="modal-banner">
+          <img src="images/chicken run.jpg" alt="Local Chicken Run" />
+        </div>
+        <div class="modal-body">
+          <div class="modal-tag">Sector 03 // Asset Profile</div>
+          <h2>Local Chicken Run (Free Range Loop)</h2>
+          <div class="modal-data-box">
+            <div class="modal-data-row">
+              <div class="modal-label">Management Protocol</div>
+              <div class="modal-value">
+                Daylight perimeter grazing inside secure forage loops beneath
+                the fruit orchard canopy.
+              </div>
+            </div>
+            <div class="modal-data-row">
+              <div class="modal-label">Nutrient & Energy Contribution</div>
+              <div class="modal-value">
+                Natural topsoil insect mitigation and biological surface weed
+                control.
+              </div>
+            </div>
+          </div>
+          <a href="#close" class="close-btn">Dismiss Core Interface</a>
+        </div>
+      </div>
+    </div>
+
+    <div id="view-fish" class="cyber-modal">
+      <div class="modal-frame">
+        <div class="modal-banner">
+          <img src="images/fish farm.jpg" alt="Fish Unit" />
+        </div>
+        <div class="modal-body">
+          <div class="modal-tag">Sector 04 // Asset Profile</div>
+          <h2>Fish Unit (Aquaculture Ponds)</h2>
+          <div class="modal-data-box">
+            <div class="modal-data-row">
+              <div class="modal-label">Management Protocol</div>
+              <div class="modal-value">
+                Periodic water exchange cycles transferring nitrogen-enriched
+                effluent water into agricultural irrigation lines.
+              </div>
+            </div>
+            <div class="modal-data-row">
+              <div class="modal-label">Nutrient & Energy Contribution</div>
+              <div class="modal-value">
+                Supplies natural water filled with organic nitrates to
+                supercharge shamba crop growth.
+              </div>
+            </div>
+          </div>
+          <a href="#close" class="close-btn">Dismiss Core Interface</a>
+        </div>
+      </div>
+    </div>
+
+    <div id="view-biogas" class="cyber-modal">
+      <div class="modal-frame">
+        <div class="modal-banner">
+          <img
+            src="images/Biogas Digester Processing.png"
+            alt="Biogas Digester Processing"
+          />
+        </div>
+        <div class="modal-body">
+          <div class="modal-tag">
+            Loop Vector 01 // Conversion Infrastructure
+          </div>
+          <h2>Biogas Digester Processing</h2>
+          <div class="modal-data-box">
+            <div class="modal-data-row">
+              <div class="modal-label">System Specification Overview</div>
+              <div class="modal-value">
+                Anaerobic infrastructure transforming raw organic dairy waste
+                into cleanly scrubbed methane fuel lines routed to the main
+                residence, generating rich bio-slurry fertilizer for the
+                agricultural shamba matrices.
+              </div>
+            </div>
+          </div>
+          <a href="#close" class="close-btn">Dismiss Core Interface</a>
+        </div>
+      </div>
+    </div>
+
+    <div id="view-paddock" class="cyber-modal">
+      <div class="modal-frame">
+        <div class="modal-banner">
+          <img
+            src="images/Cattle Paddock Buffers.jpg"
+            alt="Cattle Paddock Buffers"
+          />
+        </div>
+        <div class="modal-body">
+          <div class="modal-tag">
+            Loop Vector 02 // Conversion Infrastructure
+          </div>
+          <h2>Cattle Paddock Buffers</h2>
+          <div class="modal-data-box">
+            <div class="modal-data-row">
+              <div class="modal-label">System Specification Overview</div>
+              <div class="modal-value">
+                Structural pasture boundaries featuring rotational Napier grass
+                arrays and high-protein fodder trees, functioning as continuous
+                zero-grazing feed collection pools.
+              </div>
+            </div>
+          </div>
+          <a href="#close" class="close-btn">Dismiss Core Interface</a>
+        </div>
+      </div>
+    </div>
+
+    <div id="view-apiculture" class="cyber-modal">
+      <div class="modal-frame">
+        <div class="modal-banner">
+          <img
+            src="images/Apiculture Honey Vectors.webp"
+            alt="Apiculture Honey Vectors"
+          />
+        </div>
+        <div class="modal-body">
+          <div class="modal-tag">
+            Loop Vector 04 // Conversion Infrastructure
+          </div>
+          <h2>Apiculture Honey Vectors</h2>
+          <div class="modal-data-box">
+            <div class="modal-data-row">
+              <div class="modal-label">System Specification Overview</div>
+              <div class="modal-value">
+                Precision placement of modern beehives within the windbreak
+                canopy border, enhancing cross-pollination metrics for the
+                orchard while generating high-value seasonal yields.
+              </div>
+            </div>
+          </div>
+          <a href="#close" class="close-btn">Dismiss Core Interface</a>
+        </div>
+      </div>
+    </div>
+  </body>
+</html>

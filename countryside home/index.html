@@ -1,0 +1,611 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Benard's Homestead | Control Center</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      /* ==========================================================================
+         1. GLOBAL SYSTEM SETUP & VARIABLE MATRIX
+         ========================================================================== */
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      :root {
+        --bg-main: #06080f; /* Deepest midnight space background */
+        --bg-side: #030408; /* Absolute dark sidebar background */
+        --card-surface: #0a0e17; /* Tech-surface dark blue-gray */
+        --card-border: #1a2236; /* Subtle framework borders */
+        --text-primary: #f1f5f9; /* High-contrast crisp typography */
+        --text-secondary: #94a3b8; /* Balanced slate gray for subtext */
+
+        /* Neon Glow UI Matrix */
+        --teal-glow: #00f2fe; /* Cybernetic accent */
+        --emerald-green: #10b981; /* Active utility status */
+        --status-blue: #38bdf8; /* Fluid distribution metrics */
+
+        /* Animation Curves */
+        --ease-out-quint: cubic-bezier(0.22, 1, 0.36, 1);
+        --ease-in-out-cubic: cubic-bezier(0.65, 0, 0.35, 1);
+      }
+
+      body {
+        font-family:
+          "Inter",
+          system-ui,
+          -apple-system,
+          sans-serif;
+        background-color: var(--bg-main);
+        color: var(--text-primary);
+        overflow-x: hidden;
+        -webkit-font-smoothing: antialiased;
+        line-height: 1.6;
+      }
+
+      @keyframes pageEntrance {
+        0% {
+          opacity: 0;
+          transform: scale(1.02);
+          filter: blur(4px);
+        }
+        100% {
+          opacity: 1;
+          transform: scale(1);
+          filter: blur(0);
+        }
+      }
+
+      .app-layout {
+        display: flex;
+        min-height: 100vh;
+      }
+
+      /* ==========================================================================
+         2. COMMAND NAV CONTROL SYSTEM
+         ========================================================================== */
+      .side-nav {
+        width: 80px;
+        background-color: var(--bg-side);
+        border-right: 1px solid var(--card-border);
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: space-between;
+        padding: 30px 0;
+        position: fixed;
+        height: 100vh;
+        z-index: 100;
+      }
+
+      .logo-icon {
+        font-size: 1.6rem;
+        color: var(--teal-glow);
+        text-shadow: 0 0 10px rgba(0, 242, 254, 0.5);
+      }
+
+      .nav-menu {
+        display: flex;
+        flex-direction: column;
+        gap: 20px;
+      }
+
+      .nav-item {
+        text-decoration: none;
+        font-size: 1.2rem;
+        width: 48px;
+        height: 48px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        border-radius: 12px;
+        color: var(--text-secondary);
+        transition: all 0.3s ease;
+      }
+
+      .nav-item:hover {
+        color: var(--text-primary);
+        background-color: rgba(26, 34, 54, 0.5);
+      }
+
+      .nav-item.active {
+        background: linear-gradient(135deg, #111827, #1f2937);
+        color: var(--teal-glow);
+        border: 1px solid var(--card-border);
+        box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+      }
+
+      .power-icon {
+        color: #ef4444;
+        font-size: 1.2rem;
+        cursor: pointer;
+        opacity: 0.7;
+      }
+      .power-icon:hover {
+        opacity: 1;
+      }
+
+      /* ==========================================================================
+         3. MASTER CONTENT CONTAINER & HEADERS
+         ========================================================================== */
+      .main-content {
+        margin-left: 80px;
+        flex-grow: 1;
+        padding: 40px 60px;
+        max-width: 1600px;
+        animation: pageEntrance 0.6s var(--ease-out-quint) forwards;
+      }
+
+      .dashboard-header {
+        margin-bottom: 35px;
+      }
+
+      .dashboard-header h1 {
+        font-size: 2.2rem;
+        font-weight: 700;
+        letter-spacing: -0.8px;
+        color: var(--text-primary);
+      }
+
+      .accent-text {
+        color: var(--teal-glow);
+        font-weight: 400;
+      }
+
+      .header-subtitle {
+        color: var(--text-secondary);
+        font-size: 1rem;
+        margin-top: 4px;
+      }
+
+      /* ==========================================================================
+         4. ADVANCED BENTO GRID & DYNAMIC ANIMATIONS
+         ========================================================================== */
+      .aesthetic-grid {
+        display: grid;
+        grid-template-columns: repeat(6, 1fr);
+        gap: 24px;
+      }
+
+      .bento-card {
+        background-color: var(--card-surface);
+        border: 1px solid var(--card-border);
+        border-radius: 20px;
+        text-decoration: none;
+        color: inherit;
+        position: relative;
+        overflow: hidden;
+        display: flex;
+        justify-content: space-between;
+        min-height: 300px;
+        transition:
+          transform 0.5s var(--ease-out-quint),
+          border-color 0.5s var(--ease-out-quint),
+          box-shadow 0.5s var(--ease-out-quint);
+        z-index: 1;
+      }
+
+      .bento-card:hover {
+        transform: translateY(-5px);
+        border-color: rgba(0, 242, 254, 0.3);
+        box-shadow:
+          0 20px 40px rgba(0, 0, 0, 0.4),
+          0 0 15px rgba(0, 242, 254, 0.1);
+      }
+
+      .card-half {
+        grid-column: span 3;
+      }
+      .card-third {
+        grid-column: span 2;
+      }
+
+      /* Visual/Image Area with Softened Gradient */
+      .card-visual-area {
+        position: absolute;
+        top: 0;
+        right: 0;
+        width: 50%;
+        height: 100%;
+        overflow: hidden;
+        z-index: 1;
+      }
+
+      /* WEAKER, MORE TRANSPARENT BLENDING GRADIENT */
+      .card-visual-area::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(
+          to right,
+          var(--card-surface) 0%,
+          rgba(10, 14, 23, 0.6) 15%,
+          rgba(10, 14, 23, 0) 45%
+        );
+        z-index: 2;
+      }
+
+      .card-preview-img {
+        width: 100%;
+        height: 100%;
+        background-size: cover;
+        background-position: center;
+        transition: transform 0.8s var(--ease-in-out-cubic);
+        transform: scale(1.02);
+      }
+
+      /* Dynamic Hover Animation for Image */
+      .bento-card:hover .card-preview-img {
+        transform: scale(1.1);
+      }
+
+      /* Text Info Area */
+      .card-info {
+        position: relative;
+        z-index: 3;
+        padding: 40px;
+        width: 60%;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        transition: transform 0.5s var(--ease-out-quint);
+      }
+
+      /* Typography shift on hover */
+      .bento-card:hover .card-info {
+        transform: translateX(5px);
+      }
+
+      .card-third .card-visual-area {
+        width: 45%;
+      }
+      .card-third .card-info {
+        width: 65%;
+        padding: 30px;
+      }
+
+      .card-index {
+        font-family: monospace;
+        font-size: 0.8rem;
+        color: var(--teal-glow);
+        opacity: 0.7;
+        margin-bottom: 10px;
+        display: block;
+      }
+
+      .card-info h3 {
+        font-size: 1.4rem;
+        font-weight: 700;
+        letter-spacing: -0.5px;
+        margin-bottom: 4px;
+        color: var(--text-primary);
+        transition: color 0.3s ease;
+      }
+
+      .bento-card:hover h3 {
+        color: var(--teal-glow);
+      }
+
+      .card-sub {
+        font-size: 0.9rem;
+        color: var(--text-secondary);
+        margin-bottom: 25px;
+        max-width: 90%;
+      }
+
+      /* Micro Components */
+      .live-metrics,
+      .mini-list,
+      .bullet-tags {
+        margin-top: auto;
+      }
+
+      .live-metrics {
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+      }
+
+      .metric {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+      }
+
+      .metric-indicator {
+        width: 5px;
+        height: 22px;
+        border-radius: 2.5px;
+        display: inline-block;
+      }
+      .primary-glow {
+        background-color: var(--emerald-green);
+        box-shadow: 0 0 8px rgba(16, 185, 129, 0.3);
+      }
+      .secondary-glow {
+        background-color: var(--status-blue);
+        box-shadow: 0 0 8px rgba(56, 189, 248, 0.3);
+      }
+
+      .metric-label {
+        display: block;
+        font-size: 0.7rem;
+        color: var(--text-secondary);
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+      }
+
+      .metric-value {
+        font-size: 0.85rem;
+        font-weight: 600;
+      }
+      .status-green {
+        color: var(--emerald-green);
+      }
+      .status-blue {
+        color: var(--status-blue);
+      }
+
+      .mini-list {
+        display: flex;
+        flex-direction: column;
+        gap: 6px;
+      }
+
+      .list-row {
+        font-size: 0.85rem;
+        color: var(--text-secondary);
+      }
+      .list-row strong {
+        color: var(--text-primary);
+      }
+
+      .bullet-tags {
+        list-style: none;
+        display: flex;
+        flex-direction: column;
+        gap: 6px;
+      }
+
+      .bullet-tags li {
+        font-size: 0.8rem;
+        color: var(--text-secondary);
+        display: flex;
+        align-items: center;
+        gap: 8px;
+      }
+
+      .bullet-tags li::before {
+        content: "▪";
+        color: rgba(0, 242, 254, 0.5);
+      }
+
+      /* Adaptive Responsiveness */
+      @media (max-width: 1400px) {
+        .aesthetic-grid {
+          grid-template-columns: repeat(2, 1fr);
+          gap: 20px;
+        }
+        .card-half,
+        .card-third {
+          grid-column: span 2;
+        }
+      }
+
+      @media (max-width: 900px) {
+        .main-content {
+          padding: 30px 24px;
+        }
+        .side-nav {
+          width: 70px;
+        }
+        .main-content {
+          margin-left: 70px;
+        }
+        .aesthetic-grid {
+          grid-template-columns: 1fr;
+        }
+        .card-half,
+        .card-third {
+          grid-column: span 1;
+        }
+
+        .bento-card {
+          flex-direction: column-reverse;
+          min-height: auto;
+        }
+        .card-info,
+        .card-third .card-info {
+          width: 100%;
+          padding: 25px;
+        }
+        .card-visual-area,
+        .card-third .card-visual-area {
+          position: relative;
+          width: 100%;
+          height: 180px;
+        }
+        .card-visual-area::after {
+          background: linear-gradient(
+            to top,
+            var(--card-surface) 0%,
+            rgba(10, 14, 23, 0) 50%
+          );
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="app-layout">
+      <aside class="side-nav">
+        <div class="nav-logo">
+          <div class="logo-icon">&#9634;</div>
+        </div>
+        <nav class="nav-menu">
+          <a href="index.html" class="nav-item active" title="Dashboard"
+            >&#10010;</a
+          >
+          <a href="bungalow.html" class="nav-item" title="Residence">&#9635;</a>
+          <a href="fleet.html" class="nav-item" title="Garage">&#9643;</a>
+          <a href="shamba.html" class="nav-item" title="Agriculture">&#9651;</a>
+          <a href="ecosystem.html" class="nav-item" title="Ecosystem"
+            >&#9679;</a
+          >
+          <a href="leisure.html" class="nav-item" title="Leisure">&#9670;</a>
+        </nav>
+        <div class="nav-footer">
+          <span class="power-icon">&#11012;</span>
+        </div>
+      </aside>
+
+      <main class="main-content">
+        <header class="dashboard-header">
+          <h1>
+            BENARD'S HOMESTEAD <span class="accent-text">BLUEPRINT</span>
+          </h1>
+          <p class="header-subtitle">Visualization Dashboard V1.0</p>
+        </header>
+
+        <div class="aesthetic-grid">
+          <a href="bungalow.html" class="bento-card card-half">
+            <div class="card-info">
+              <div>
+                <span class="card-index">SYSTEM 01</span>
+                <h3>MINIMALIST BUNGALOW</h3>
+                <p class="card-sub">
+                  Single-story, rain-watching balcony with deep overhang.
+                </p>
+              </div>
+
+              <div class="live-metrics">
+                <div class="metric">
+                  <span class="metric-indicator primary-glow"></span>
+                  <div>
+                    <span class="metric-label">Solar Status</span>
+                    <span class="metric-value status-green">98% Charging</span>
+                  </div>
+                </div>
+                <div class="metric">
+                  <span class="metric-indicator secondary-glow"></span>
+                  <div>
+                    <span class="metric-label">Water Level</span>
+                    <span class="metric-value status-blue">Full Baseline</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="card-visual-area">
+              <div
+                class="card-preview-img"
+                style="
+                  background-image: url(&quot;https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=600&q=80&quot;);
+                "
+              ></div>
+            </div>
+          </a>
+
+          <a href="fleet.html" class="bento-card card-half">
+            <div class="card-info">
+              <div>
+                <span class="card-index">SYSTEM 02</span>
+                <h3>THE FLEET</h3>
+                <p class="card-sub">Mobility & utility asset matrix.</p>
+              </div>
+
+              <div class="mini-list">
+                <div class="list-row">
+                  <span><strong>Lexus IS 300</strong> Performance Tarmac</span>
+                </div>
+                <div class="list-row">
+                  <span>Modified Bajaj Boxer Utility Bike</span>
+                </div>
+                <div class="list-row">
+                  <span>Manual Trail Bicycle Eco-Transit</span>
+                </div>
+              </div>
+            </div>
+            <div class="card-visual-area">
+              <div
+                class="card-preview-img"
+                style="background-image: url(&quot;images/lexus.webp&quot;)"
+              ></div>
+            </div>
+          </a>
+
+          <a href="shamba.html" class="bento-card card-third">
+            <div class="card-info">
+              <div>
+                <span class="card-index">SYSTEM 03</span>
+                <h3>AGRICULTURE</h3>
+                <p class="card-sub">The Shamba land unit production.</p>
+              </div>
+              <ul class="bullet-tags">
+                <li>Constant green maize rotations</li>
+                <li>Apples & diverse fruits</li>
+                <li>Vegetable garden infrastructure</li>
+              </ul>
+            </div>
+            <div class="card-visual-area">
+              <div
+                class="card-preview-img"
+                style="background-image: url(&quot;images/chickens.jpg&quot;)"
+              ></div>
+            </div>
+          </a>
+
+          <a href="ecosystem.html" class="bento-card card-third">
+            <div class="card-info">
+              <div>
+                <span class="card-index">SYSTEM 04</span>
+                <h3>ECO-SYSTEM</h3>
+                <p class="card-sub">Managed biological loops.</p>
+              </div>
+              <ul class="bullet-tags">
+                <li>Fish Pond aquaculture system</li>
+                <li>Cattle isolated paddock zone</li>
+                <li>Bee hives & protective dogs</li>
+              </ul>
+            </div>
+            <div class="card-visual-area">
+              <div
+                class="card-preview-img"
+                style="
+                  background-image: url(&quot;https://images.unsplash.com/photo-1542601906990-b4d3fb778b09?auto=format&fit=crop&w=600&q=80&quot;);
+                "
+              ></div>
+            </div>
+          </a>
+
+          <a href="leisure.html" class="bento-card card-third">
+            <div class="card-info">
+              <div>
+                <span class="card-index">SYSTEM 05</span>
+                <h3>LEISURE</h3>
+                <p class="card-sub">Outdoor landscaping and rest.</p>
+              </div>
+              <ul class="bullet-tags">
+                <li>Pristine manicured green lawn</li>
+                <li>Natural shade native canopy</li>
+                <li>Swimming Pool fluid asset</li>
+              </ul>
+            </div>
+            <div class="card-visual-area">
+              <div
+                class="card-preview-img"
+                style="
+                  background-image: url(&quot;https://images.unsplash.com/photo-1576013551627-0cc20b96c2a7?auto=format&fit=crop&w=600&q=80&quot;);
+                "
+              ></div>
+            </div>
+          </a>
+        </div>
+      </main>
+    </div>
+  </body>
+</html>

@@ -1,0 +1,1015 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>The Fleet | High-Performance Garage Blueprint</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      /* ==========================================================================
+         1. GLOBAL SYSTEM SETUP & VARIABLE MATRIX
+         ========================================================================== */
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      :root {
+        --bg-main: #06080f; /* Deepest midnight space background */
+        --bg-side: #030408; /* Absolute dark sidebar background */
+        --card-surface: #0a0e17; /* Tech-surface dark blue-gray */
+        --card-border: #1a2236; /* Subtle framework borders */
+        --text-primary: #f1f5f9; /* High-contrast crisp typography */
+        --text-secondary: #94a3b8; /* Balanced slate gray for subtext */
+
+        /* Neon Glow UI Matrix */
+        --teal-glow: #00f2fe; /* Cybernetic accent */
+        --emerald-green: #10b981; /* Active utility status */
+        --status-blue: #38bdf8; /* Fluid distribution metrics */
+
+        /* Animation Curves */
+        --ease-out-quint: cubic-bezier(0.22, 1, 0.36, 1);
+        --ease-in-out-cubic: cubic-bezier(0.65, 0, 0.35, 1);
+      }
+
+      body {
+        font-family:
+          "Inter",
+          system-ui,
+          -apple-system,
+          sans-serif;
+        background-color: var(--bg-main);
+        color: var(--text-primary);
+        overflow-x: hidden;
+        -webkit-font-smoothing: antialiased;
+        line-height: 1.6;
+      }
+
+      @keyframes pageEntrance {
+        0% {
+          opacity: 0;
+          transform: scale(1.01);
+          filter: blur(4px);
+        }
+        100% {
+          opacity: 1;
+          transform: scale(1);
+          filter: blur(0);
+        }
+      }
+
+      .app-layout {
+        display: flex;
+        min-height: 100vh;
+      }
+
+      /* ==========================================================================
+         2. COMMAND NAV CONTROL SYSTEM
+         ========================================================================== */
+      .side-nav {
+        width: 80px;
+        background-color: var(--bg-side);
+        border-right: 1px solid var(--card-border);
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: space-between;
+        padding: 30px 0;
+        position: fixed;
+        height: 100vh;
+        z-index: 100;
+      }
+
+      .logo-icon {
+        font-size: 1.6rem;
+        color: var(--teal-glow);
+        text-shadow: 0 0 10px rgba(0, 242, 254, 0.5);
+      }
+
+      .nav-menu {
+        display: flex;
+        flex-direction: column;
+        gap: 20px;
+      }
+
+      .nav-item {
+        text-decoration: none;
+        font-size: 1.2rem;
+        width: 48px;
+        height: 48px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        border-radius: 12px;
+        color: var(--text-secondary);
+        transition: all 0.3s ease;
+      }
+
+      .nav-item:hover {
+        color: var(--text-primary);
+        background-color: rgba(26, 34, 54, 0.5);
+      }
+
+      .nav-item.active {
+        background: linear-gradient(135deg, #111827, #1f2937);
+        color: var(--teal-glow);
+        border: 1px solid var(--card-border);
+        box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+      }
+
+      .power-icon {
+        color: #ef4444;
+        font-size: 1.2rem;
+        cursor: pointer;
+        opacity: 0.7;
+      }
+      .power-icon:hover {
+        opacity: 1;
+      }
+
+      /* ==========================================================================
+         3. MAIN CONTENT LAYOUT & SUB-NAV
+         ========================================================================== */
+      .main-content {
+        margin-left: 80px;
+        flex-grow: 1;
+        padding: 40px 60px;
+        max-width: 1400px;
+        animation: pageEntrance 0.5s var(--ease-out-quint) forwards;
+      }
+
+      .sub-nav {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 25px;
+      }
+
+      .back-link {
+        color: var(--text-secondary);
+        text-decoration: none;
+        font-size: 0.9rem;
+        font-weight: 500;
+        transition: color 0.3s ease;
+      }
+
+      .back-link:hover {
+        color: var(--teal-glow);
+      }
+
+      .serial-no {
+        font-family: monospace;
+        font-size: 0.8rem;
+        color: var(--text-secondary);
+        letter-spacing: 1px;
+        background: rgba(26, 34, 54, 0.4);
+        padding: 4px 12px;
+        border-radius: 6px;
+        border: 1px solid var(--card-border);
+      }
+
+      /* Header and Status Badge */
+      .blueprint-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: flex-start;
+        gap: 20px;
+        margin-bottom: 30px;
+      }
+
+      .blueprint-header h1 {
+        font-size: 2.2rem;
+        font-weight: 700;
+        letter-spacing: -0.8px;
+        color: var(--text-primary);
+      }
+
+      .blueprint-header .subtitle {
+        color: var(--text-secondary);
+        font-size: 1rem;
+        margin-top: 4px;
+      }
+
+      .status-tag {
+        font-size: 0.8rem;
+        font-weight: 600;
+        background-color: #1a2332;
+        color: #3498db;
+        border: 1px solid #2c3e50;
+        padding: 6px 14px;
+        border-radius: 20px;
+        white-space: nowrap;
+      }
+
+      /* Panoramic Hero Banner */
+      .page-banner {
+        position: relative;
+        border-radius: 20px;
+        overflow: hidden;
+        border: 1px solid var(--card-border);
+        margin-bottom: 40px;
+        height: 380px;
+      }
+
+      .page-banner img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+      }
+
+      .image-caption {
+        position: absolute;
+        bottom: 0;
+        left: 0;
+        right: 0;
+        background: linear-gradient(
+          to top,
+          rgba(6, 8, 15, 0.9) 0%,
+          rgba(6, 8, 15, 0) 100%
+        );
+        padding: 30px;
+        font-size: 0.9rem;
+        color: var(--text-secondary);
+      }
+
+      /* Blueprint Core Sections */
+      .blueprint-section {
+        margin-bottom: 50px;
+      }
+
+      .blueprint-section h2 {
+        font-size: 1.4rem;
+        font-weight: 600;
+        letter-spacing: -0.3px;
+        margin-bottom: 16px;
+        color: var(--text-primary);
+      }
+
+      .blueprint-section > p {
+        color: var(--text-secondary);
+        font-size: 0.95rem;
+        max-width: 900px;
+        margin-bottom: 30px;
+      }
+
+      /* ==========================================================================
+         4. COMPACT THREE-COLUMN MATRIX GRID (INVENTORY)
+         ========================================================================== */
+      .compact-grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 20px;
+        margin-bottom: 24px;
+        perspective: 1000px;
+      }
+
+      .compact-grid .info-block {
+        min-height: 180px; /* Slightly lower profile for fast matrix browsing */
+      }
+
+      .compact-grid .block-content {
+        padding: 22px;
+        width: 58%;
+      }
+
+      .compact-grid .block-image {
+        width: 45%;
+      }
+
+      .asset-tag {
+        margin-bottom: 8px;
+        font-size: 0.75rem;
+        color: var(--teal-glow);
+        font-family: monospace;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+      }
+
+      /* ==========================================================================
+         5. SHARED DYNAMIC COMPONENT CARD ARCHITECTURE
+         ========================================================================== */
+      .sub-grid {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 24px;
+        margin-bottom: 24px;
+        perspective: 1000px;
+      }
+
+      /* State Control Triggers */
+      .system-state-trigger {
+        display: none;
+      }
+
+      .info-block {
+        background-color: var(--card-surface);
+        border: 1px solid var(--card-border);
+        border-radius: 20px;
+        overflow: hidden;
+        display: flex;
+        justify-content: space-between;
+        min-height: 220px;
+        position: relative;
+        cursor: pointer;
+        transition:
+          transform 0.45s var(--ease-out-quint),
+          border-color 0.4s var(--ease-out-quint),
+          box-shadow 0.45s var(--ease-out-quint),
+          background-color 0.4s ease;
+      }
+
+      .info-block:hover {
+        transform: translateY(-4px);
+        border-color: rgba(0, 242, 254, 0.2);
+        box-shadow: 0 15px 30px rgba(0, 0, 0, 0.4);
+      }
+
+      /* Core Blended Content Side */
+      .block-content {
+        padding: 30px;
+        width: 55%;
+        display: flex;
+        flex-direction: column;
+        justify-content: flex-start;
+        z-index: 3;
+      }
+
+      .block-number {
+        font-family: monospace;
+        font-size: 0.8rem;
+        color: var(--teal-glow);
+        opacity: 0.6;
+        margin-bottom: 6px;
+      }
+
+      .info-block h3 {
+        font-size: 1.15rem;
+        font-weight: 600;
+        margin-bottom: 4px;
+        color: var(--text-primary);
+      }
+
+      .info-block p {
+        font-size: 0.85rem;
+        color: var(--text-secondary);
+        line-height: 1.5;
+      }
+
+      /* Elegant Side Image Frame with Softened Gradient Overlay */
+      .block-image {
+        position: absolute;
+        top: 0;
+        right: 0;
+        width: 48%;
+        height: 100%;
+        overflow: hidden;
+        z-index: 1;
+      }
+
+      .block-image::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(
+          to right,
+          var(--card-surface) 0%,
+          rgba(10, 14, 23, 0.6) 15%,
+          rgba(10, 14, 23, 0) 45%
+        );
+        z-index: 2;
+      }
+
+      .block-image img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        transition: transform 0.6s var(--ease-in-out-cubic);
+        transform: scale(1.02);
+      }
+
+      .info-block:hover .block-image img {
+        transform: scale(1.08);
+      }
+
+      /* ==========================================================================
+         6. INLINE DETAIL DRAWER INFRASTRUCTURE
+         ========================================================================== */
+      .system-detail-drawer {
+        max-height: 0;
+        opacity: 0;
+        overflow: hidden;
+        background: linear-gradient(180deg, #0e1422 0%, #05080e 100%);
+        border-radius: 20px;
+        border: 0 solid var(--card-border);
+        transform: scale(0.98) translateY(-10px);
+        transform-origin: top center;
+        transition:
+          max-height 0.5s var(--ease-in-out-cubic),
+          opacity 0.4s var(--ease-out-quint),
+          transform 0.5s var(--ease-out-quint),
+          margin-top 0.4s var(--ease-out-quint),
+          margin-bottom 0.4s var(--ease-out-quint),
+          border-width 0.2s ease,
+          box-shadow 0.5s var(--ease-out-quint);
+      }
+
+      .drawer-inner {
+        padding: 35px;
+        display: grid;
+        grid-template-columns: 1.1fr 1fr;
+        gap: 45px;
+        align-items: center;
+      }
+
+      .drawer-metrics h4 {
+        font-size: 1rem;
+        color: var(--teal-glow);
+        text-transform: uppercase;
+        letter-spacing: 1px;
+        margin-bottom: 12px;
+      }
+
+      .drawer-metrics p {
+        font-size: 0.95rem;
+        color: var(--text-primary);
+        margin-bottom: 24px;
+        line-height: 1.6;
+      }
+
+      .meta-specs {
+        list-style: none;
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+      }
+
+      .meta-specs li {
+        font-size: 0.88rem;
+        color: var(--text-secondary);
+        display: flex;
+        justify-content: space-between;
+        border-bottom: 1px solid rgba(26, 34, 54, 0.5);
+        padding-bottom: 8px;
+      }
+
+      .meta-specs li strong {
+        color: var(--text-primary);
+      }
+
+      .drawer-visual {
+        position: relative;
+        border-radius: 14px;
+        overflow: hidden;
+        border: 1px solid rgba(26, 34, 54, 0.8);
+        height: 240px;
+        box-shadow: 0 15px 35px rgba(0, 0, 0, 0.6);
+      }
+
+      .drawer-visual img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+      }
+
+      /* ==========================================================================
+         7. DYNAMIC CLICK SCALE & HIGHLIGHT SELECTION TRANSFORM MATRIX
+         ========================================================================== */
+      #fleet-01:checked ~ .compact-grid [for="fleet-01"],
+      #fleet-02:checked ~ .compact-grid [for="fleet-02"],
+      #fleet-03:checked ~ .compact-grid [for="fleet-03"],
+      #inf-01:checked ~ .sub-grid [for="inf-01"],
+      #inf-02:checked ~ .sub-grid [for="inf-02"],
+      #inf-03:checked ~ .sub-grid [for="inf-03"],
+      #inf-04:checked ~ .sub-grid [for="inf-04"] {
+        transform: scale(1.03) translateZ(25px);
+        border-color: var(--teal-glow);
+        box-shadow:
+          0 20px 40px rgba(0, 0, 0, 0.6),
+          0 0 30px rgba(0, 242, 254, 0.25);
+        background-color: #0d1321;
+        z-index: 20;
+      }
+
+      #fleet-01:checked ~ .compact-grid [for="fleet-01"] .block-image img,
+      #fleet-02:checked ~ .compact-grid [for="fleet-02"] .block-image img,
+      #fleet-03:checked ~ .compact-grid [for="fleet-03"] .block-image img,
+      #inf-01:checked ~ .sub-grid [for="inf-01"] .block-image img,
+      #inf-02:checked ~ .sub-grid [for="inf-02"] .block-image img,
+      #inf-03:checked ~ .sub-grid [for="inf-03"] .block-image img,
+      #inf-04:checked ~ .sub-grid [for="inf-04"] .block-image img {
+        transform: scale(1.06);
+      }
+
+      /* Drawer expansion layout profiles */
+      #fleet-01:checked ~ .drawer-f01,
+      #fleet-02:checked ~ .drawer-f02,
+      #fleet-03:checked ~ .drawer-f03,
+      #inf-01:checked ~ .drawer-i01,
+      #inf-02:checked ~ .drawer-i02,
+      #inf-03:checked ~ .drawer-i03,
+      #inf-04:checked ~ .drawer-i04 {
+        max-height: 480px;
+        opacity: 1;
+        transform: scale(1) translateY(0);
+        margin-top: 8px;
+        margin-bottom: 30px;
+        border-width: 1px;
+        border-color: rgba(26, 34, 54, 0.9);
+        box-shadow:
+          0 30px 60px rgba(0, 0, 0, 0.7),
+          0 0 40px rgba(0, 242, 254, 0.05);
+        z-index: 18;
+      }
+
+      /* ==========================================================================
+         8. ADAPTIVE RESPONSIVENESS MEDIA QUERIES
+         ========================================================================== */
+      @media (max-width: 1200px) {
+        .compact-grid {
+          grid-template-columns: 1fr;
+          gap: 20px;
+        }
+        .sub-grid {
+          grid-template-columns: 1fr;
+        }
+        .info-block {
+          min-height: 200px;
+        }
+        .drawer-inner {
+          grid-template-columns: 1fr;
+          gap: 25px;
+        }
+        .drawer-visual {
+          height: 180px;
+        }
+      }
+
+      @media (max-width: 768px) {
+        .main-content {
+          padding: 30px 24px;
+          margin-left: 70px;
+        }
+        .side-nav {
+          width: 70px;
+        }
+        .blueprint-header {
+          flex-direction: column;
+          align-items: flex-start;
+          gap: 12px;
+        }
+        .page-banner {
+          height: 240px;
+        }
+
+        .info-block,
+        .compact-grid .info-block {
+          flex-direction: column-reverse;
+          min-height: auto;
+        }
+        .block-content,
+        .compact-grid .block-content {
+          width: 100%;
+          padding: 20px;
+        }
+        .block-image,
+        .compact-grid .block-image {
+          position: relative;
+          width: 100%;
+          height: 160px;
+        }
+        .block-image::after,
+        .compact-grid .block-image::after {
+          background: linear-gradient(
+            to top,
+            var(--card-surface) 0%,
+            rgba(10, 14, 23, 0) 50%
+          );
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="app-layout">
+      <aside class="side-nav">
+        <div class="nav-logo">
+          <div class="logo-icon">&#9634;</div>
+        </div>
+        <nav class="nav-menu">
+          <a href="index.html" class="nav-item" title="Dashboard">&#10010;</a>
+          <a href="bungalow.html" class="nav-item" title="Residence">&#9635;</a>
+          <a href="fleet.html" class="nav-item active" title="Garage"
+            >&#9643;</a
+          >
+          <a href="shamba.html" class="nav-item" title="Agriculture">&#9651;</a>
+          <a href="ecosystem.html" class="nav-item" title="Ecosystem"
+            >&#9679;</a
+          >
+          <a href="leisure.html" class="nav-item" title="Leisure">&#9670;</a>
+        </nav>
+        <div class="nav-footer">
+          <span class="power-icon">&#11012;</span>
+        </div>
+      </aside>
+
+      <main class="main-content">
+        <nav class="sub-nav">
+          <a href="index.html" class="back-link">&larr; Back to Dashboard</a>
+          <span class="serial-no">PROJECT ID: 002-FLEET</span>
+        </nav>
+
+        <header class="blueprint-header">
+          <div class="header-main">
+            <h1>THE FLEET & GARAGE</h1>
+            <p class="subtitle">
+              Asset Matrix, Terrain Utility, and Mobility Blueprint
+            </p>
+          </div>
+          <div class="status-tag">Active Inventory</div>
+        </header>
+
+        <div class="page-banner">
+          <img
+            src="images/fleet.jpg"
+            alt="Modern Minimalist High Performance Garage"
+          />
+          <div class="image-caption">
+            Conceptual blueprint of the integrated vehicle maintenance bay and
+            transit hub.
+          </div>
+        </div>
+
+        <hr
+          style="border: 0; height: 1px; background: #1a2236; margin: 35px 0"
+        />
+
+        <section class="blueprint-section">
+          <h2>1. Vehicle Inventory & Engineering Matrix</h2>
+          <p>
+            The homestead transit system balances high-efficiency highway
+            dynamics with rugged, terrain-flexible utility. Select an asset card
+            to target system details.
+          </p>
+
+          <input
+            type="radio"
+            name="fleet-controller"
+            id="fleet-01"
+            class="system-state-trigger"
+          />
+          <input
+            type="radio"
+            name="fleet-controller"
+            id="fleet-02"
+            class="system-state-trigger"
+          />
+          <input
+            type="radio"
+            name="fleet-controller"
+            id="fleet-03"
+            class="system-state-trigger"
+          />
+
+          <div class="compact-grid">
+            <label for="fleet-01" class="info-block">
+              <div class="block-content">
+                <h3>Lexus IS 300</h3>
+                <p class="asset-tag">RWD Sport Sedan</p>
+                <p>
+                  High-speed tarmac cruising and primary off-property transport
+                  logistics.
+                </p>
+              </div>
+              <div class="block-image">
+                <img src="images/lexus is.png" alt="Lexus IS 300" />
+              </div>
+            </label>
+
+            <label for="fleet-02" class="info-block">
+              <div class="block-content">
+                <h3>Modified Bajaj Boxer</h3>
+                <p class="asset-tag">All-Terrain Utility</p>
+                <p>
+                  Property patrol, heavy cargo hauling, and rough trail
+                  logistics.
+                </p>
+              </div>
+              <div class="block-image">
+                <img src="images/bajaj.jpg" alt="Modified Bajaj Boxer" />
+              </div>
+            </label>
+
+            <label for="fleet-03" class="info-block">
+              <div class="block-content">
+                <h3>Manual Trail Bicycle</h3>
+                <p class="asset-tag">Mechanical Eco-Transit</p>
+                <p>
+                  Physical conditioning, ultra-low impact scouting, and trail
+                  loops.
+                </p>
+              </div>
+              <div class="block-image">
+                <img src="images/mtb.jpg" alt="Manual Trail Bicycle" />
+              </div>
+            </label>
+          </div>
+
+          <div class="system-detail-drawer drawer-f01">
+            <div class="drawer-inner">
+              <div class="drawer-metrics">
+                <h4>Lexus IS 300 Performance Breakdown</h4>
+                <p>
+                  Optimized for long-distance cruising, precision handling
+                  matrix, and urban pavement deployment.
+                </p>
+                <ul class="meta-specs">
+                  <li>
+                    <span>Drive Configuration:</span>
+                    <strong>Rear-Wheel Drive (RWD)</strong>
+                  </li>
+                  <li>
+                    <span>Primary Mission Profile:</span>
+                    <strong>Tarmac Transit &amp; Logistics</strong>
+                  </li>
+                </ul>
+              </div>
+              <div class="drawer-visual">
+                <img src="images/lexus is.png" alt="Lexus IS 300 Specs" />
+              </div>
+            </div>
+          </div>
+
+          <div class="system-detail-drawer drawer-f02">
+            <div class="drawer-inner">
+              <div class="drawer-metrics">
+                <h4>Bajaj Boxer Off-Road Matrix</h4>
+                <p>
+                  Modified structural frames built to execute heavy cargo
+                  delivery routes across rough terrain tracks.
+                </p>
+                <ul class="meta-specs">
+                  <li>
+                    <span>Suspension Setup:</span>
+                    <strong>Reinforced Dual Coil Springs</strong>
+                  </li>
+                  <li>
+                    <span>Operational Limit:</span>
+                    <strong>All-Terrain Heavy Haulage</strong>
+                  </li>
+                </ul>
+              </div>
+              <div class="drawer-visual">
+                <img src="images/bajaj.jpg" alt="Bajaj Boxer Specs" />
+              </div>
+            </div>
+          </div>
+
+          <div class="system-detail-drawer drawer-f03">
+            <div class="drawer-inner">
+              <div class="drawer-metrics">
+                <h4>Trail Bicycle Engineering</h4>
+                <p>
+                  Zero-emission physical scouting asset designed to navigate
+                  boundary single-tracks silently.
+                </p>
+                <ul class="meta-specs">
+                  <li>
+                    <span>Frame Structure:</span>
+                    <strong>Lightweight Mechanical Alloy</strong>
+                  </li>
+                  <li>
+                    <span>Ecosystem Impact:</span>
+                    <strong>Absolute Zero Footprint</strong>
+                  </li>
+                </ul>
+              </div>
+              <div class="drawer-visual">
+                <img src="images/mtb.jpg" alt="Trail Bicycle Specs" />
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section class="blueprint-section">
+          <h2>2. Garage Infrastructure Requirements</h2>
+          <p>
+            Select any infrastructure module to expand the sub-system technical
+            drawings and layout parameters.
+          </p>
+
+          <input
+            type="radio"
+            name="infra-controller"
+            id="inf-01"
+            class="system-state-trigger"
+          />
+          <input
+            type="radio"
+            name="infra-controller"
+            id="inf-02"
+            class="system-state-trigger"
+          />
+          <input
+            type="radio"
+            name="infra-controller"
+            id="inf-03"
+            class="system-state-trigger"
+          />
+          <input
+            type="radio"
+            name="infra-controller"
+            id="inf-04"
+            class="system-state-trigger"
+          />
+
+          <div class="sub-grid">
+            <label for="inf-01" class="info-block">
+              <div class="block-content">
+                <div class="block-number">01</div>
+                <h3>Precision Tooling Bay</h3>
+                <p>
+                  An integrated workshop zone featuring specialized modular wall
+                  mounts for mechanical tools, hydraulic lifting hardware, and
+                  pneumatic air connections.
+                </p>
+              </div>
+              <div class="block-image">
+                <img
+                  src="images/tooling bay.webp"
+                  alt="Precision Tooling Bay"
+                />
+              </div>
+            </label>
+
+            <label for="inf-02" class="info-block">
+              <div class="block-content">
+                <div class="block-number">02</div>
+                <h3>Solar Power Distribution</h3>
+                <p>
+                  Direct high-gauge electrical routing tied directly into the
+                  primary bungalow solar inverter bank. Includes heavy-duty
+                  industrial charging outlets.
+                </p>
+              </div>
+              <div class="block-image">
+                <img
+                  src="images/solar power distributor.jpg"
+                  alt="Solar Power Distribution"
+                />
+              </div>
+            </label>
+
+            <label for="inf-03" class="info-block">
+              <div class="block-content">
+                <div class="block-number">03</div>
+                <h3>Tactical Gear & Fluids</h3>
+                <p>
+                  A climate-controlled, securely ventilated lock-box enclosure
+                  designed specifically for off-road protective gear, terrain
+                  tires, and fluids.
+                </p>
+              </div>
+              <div class="block-image">
+                <img
+                  src="images/tactical gear and fluids.jpg"
+                  alt="Tactical Gear & Fluids"
+                />
+              </div>
+            </label>
+
+            <label for="inf-04" class="info-block">
+              <div class="block-content">
+                <div class="block-number">04</div>
+                <h3>Reinforced Apron Runway</h3>
+                <p>
+                  The garage foundation drops cleanly down into an aggregate
+                  reinforced concrete apron runway engineered to withstand heavy
+                  shifting loads.
+                </p>
+              </div>
+              <div class="block-image">
+                <img
+                  src="images/Reinforced Apron Runway.jpg"
+                  alt="Reinforced Apron Runway"
+                />
+              </div>
+            </label>
+          </div>
+
+          <div class="system-detail-drawer drawer-i01">
+            <div class="drawer-inner">
+              <div class="drawer-metrics">
+                <h4>Tooling Bay Specifications</h4>
+                <p>
+                  Pneumatic layout matrix configured for high-pressure pneumatic
+                  tools alongside dedicated safety anchoring hooks.
+                </p>
+                <ul class="meta-specs">
+                  <li>
+                    <span>Pneumatic Operating Threshold:</span>
+                    <strong>120 PSI Constant</strong>
+                  </li>
+                  <li>
+                    <span>Mount Array Setup:</span>
+                    <strong>Heavy Modular Steel Tracks</strong>
+                  </li>
+                </ul>
+              </div>
+              <div class="drawer-visual">
+                <img src="images/tooling bay.webp" alt="Tooling Bay Details" />
+              </div>
+            </div>
+          </div>
+
+          <div class="system-detail-drawer drawer-i02">
+            <div class="drawer-inner">
+              <div class="drawer-metrics">
+                <h4>Electrical Charging Grid Parameters</h4>
+                <p>
+                  High-capacity lines isolated from the residential core to
+                  completely eliminate electrical feedback loops during
+                  high-load asset charging.
+                </p>
+                <ul class="meta-specs">
+                  <li>
+                    <span>Terminal Bus Capacity:</span>
+                    <strong>32A / 415V Three-Phase</strong>
+                  </li>
+                  <li>
+                    <span>Surge Protection Matrix:</span>
+                    <strong>Dedicated Shunt-Trip Circuit</strong>
+                  </li>
+                </ul>
+              </div>
+              <div class="drawer-visual">
+                <img
+                  src="images/solar power distributor.jpg"
+                  alt="Solar Distribution Details"
+                />
+              </div>
+            </div>
+          </div>
+
+          <div class="system-detail-drawer drawer-i03">
+            <div class="drawer-inner">
+              <div class="drawer-metrics">
+                <h4>Climate Control Vent Profiles</h4>
+                <p>
+                  Forced mechanical fans ensure constant ambient changes, safely
+                  removing volatile fluid fumes immediately.
+                </p>
+                <ul class="meta-specs">
+                  <li>
+                    <span>Exhaust Volume Target:</span>
+                    <strong>400 CFM Continuous Flow</strong>
+                  </li>
+                  <li>
+                    <span>Enclosure Core Lock:</span>
+                    <strong>Dual-Point Electronic Interlock</strong>
+                  </li>
+                </ul>
+              </div>
+              <div class="drawer-visual">
+                <img
+                  src="images/tactical gear and fluids.jpg"
+                  alt="Tactical Gear Details"
+                />
+              </div>
+            </div>
+          </div>
+
+          <div class="system-detail-drawer drawer-i04">
+            <div class="drawer-inner">
+              <div class="drawer-metrics">
+                <h4>Apron Structural Loading Specs</h4>
+                <p>
+                  Thick pour structure engineered specifically to mitigate
+                  ground subsidence when turning high-tonnage wheel systems.
+                </p>
+                <ul class="meta-specs">
+                  <li>
+                    <span>Slab Profile Depth:</span>
+                    <strong>150mm Reinforced Mesh</strong>
+                  </li>
+                  <li>
+                    <span>Aggregate Compound:</span>
+                    <strong>Class 25 High-Strength Mix</strong>
+                  </li>
+                </ul>
+              </div>
+              <div class="drawer-visual">
+                <img
+                  src="images/Reinforced Apron Runway.jpg"
+                  alt="Apron Details"
+                />
+              </div>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+  </body>
+</html>
